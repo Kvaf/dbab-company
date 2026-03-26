@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBAB — Domain & Email Infrastructure</title>
+  <meta name="description" content="Professional domain services: marketplace, redirects, and email authentication. Built for businesses that take their online presence seriously.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #050507;
+      --bg2: #0a0b0f;
+      --card: #111218;
+      --card-hover: #1a1b23;
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(255,255,255,0.12);
+      --accent: #4ade80;
+      --accent-dim: rgba(74,222,128,0.12);
+      --red: #e63329;
+      --red-dim: rgba(230,51,41,0.12);
+      --blue: #818cf8;
+      --blue-dim: rgba(129,140,248,0.12);
+      --text: #f0f0f5;
+      --text2: #8b8fa3;
+      --text3: #5a5d6e;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(5,5,7,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { color: var(--text2); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 160px 24px 100px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px; font-size: 13px; color: var(--text2);
+      margin-bottom: 24px; position: relative;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 72px); font-weight: 900;
+      letter-spacing: -2px; line-height: 1.05; margin-bottom: 20px;
+      position: relative;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p { font-size: 18px; color: var(--text2); max-width: 560px; margin: 0 auto 40px; position: relative; }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; position: relative; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600;
+      transition: all 0.2s; border: none; cursor: pointer; font-family: var(--font);
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--border-hover); background: var(--card); }
+
+    /* Services */
+    .services { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      text-align: center; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--accent); font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center; font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800; letter-spacing: -1px; margin-bottom: 48px;
+    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; transition: all 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .service-card:hover { border-color: var(--border-hover); background: var(--card-hover); transform: translateY(-4px); }
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 22px;
+    }
+    .service-card:nth-child(1) .service-icon { background: var(--accent-dim); color: var(--accent); }
+    .service-card:nth-child(2) .service-icon { background: var(--blue-dim); color: var(--blue); }
+    .service-card:nth-child(3) .service-icon { background: var(--red-dim); color: var(--red); }
+    .service-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.3px; }
+    .service-domain { color: var(--text3); font-size: 13px; margin-bottom: 12px; font-weight: 500; }
+    .service-card p { color: var(--text2); font-size: 14px; line-height: 1.7; margin-bottom: 20px; flex: 1; }
+    .service-features { list-style: none; margin-bottom: 24px; }
+    .service-features li {
+      color: var(--text2); font-size: 13px; padding: 6px 0;
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
+    }
+    .service-features li:last-child { border-bottom: none; }
+    .service-features .check { color: var(--accent); font-weight: 700; font-size: 14px; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; margin-top: auto; transition: gap 0.2s;
+    }
+    .service-card:nth-child(1) .service-link { color: var(--accent); }
+    .service-card:nth-child(2) .service-link { color: var(--blue); }
+    .service-card:nth-child(3) .service-link { color: var(--red); }
+    .service-link:hover { gap: 10px; }
+    .service-link .arrow { transition: transform 0.2s; }
+    .service-link:hover .arrow { transform: translateX(2px); }
+
+    /* Stats */
+    .stats {
+      padding: 60px 24px; max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .stat {
+      text-align: center; padding: 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .stat-value { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+    .stat-label { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+    /* CTA */
+    .cta {
+      padding: 80px 24px; text-align: center;
+      border-top: 1px solid var(--border); margin-top: 40px;
+    }
+    .cta h2 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+    .cta p { color: var(--text2); margin-bottom: 32px; font-size: 16px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); background: var(--bg2);
+      padding: 48px 24px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo { font-size: 16px; font-weight: 700; }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--text3); font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text2); }
+    .footer-copy { color: var(--text3); font-size: 12px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero { padding: 120px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">DBAB<span>.</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="https://dbab.tech" target="_blank">Marketplace</a>
+        <a href="https://eazy.direct" target="_blank">Redirects</a>
+        <a href="https://plain.direct" target="_blank">DMARC</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Domain & Email Infrastructure
+    </div>
+    <h1>All Your Domain<br>Services, <span class="gradient">One Place</span></h1>
+    <p>Professional tools for domain marketplace, HTTP redirects, and email authentication. Built for businesses that take their online presence seriously.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn btn-primary">Explore Services</a>
+      <a href="https://dbab.tech" class="btn btn-ghost">Visit Marketplace</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value" style="color: var(--accent)">3</div>
+      <div class="stat-label">Services</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color: var(--blue)">&lt;50ms</div>
+      <div class="stat-label">Redirect Speed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color: var(--red)">99.9%</div>
+      <div class="stat-label">Uptime</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color: var(--accent)">24/7</div>
+      <div class="stat-label">Monitoring</div>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Everything You Need for Your Domains</h2>
+
+    <div class="services-grid">
+      <!-- dbab.tech -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Domain Marketplace</h3>
+        <div class="service-domain">dbab.tech</div>
+        <p>Buy, sell, and auction premium domain names. Secure escrow protection on every transaction. No buyer fees.</p>
+        <ul class="service-features">
+          <li><span class="check">&#10003;</span> Buy & sell domains</li>
+          <li><span class="check">&#10003;</span> Live auction system</li>
+          <li><span class="check">&#10003;</span> Secure escrow</li>
+          <li><span class="check">&#10003;</span> No buyer fees</li>
+        </ul>
+        <a href="https://dbab.tech" target="_blank" class="service-link">
+          Visit Marketplace <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- eazy.direct -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <h3>Domain Redirects</h3>
+        <div class="service-domain">eazy.direct</div>
+        <p>Professional 301/302 redirects with real-time analytics, automatic HTTPS, REST API, and white-label support.</p>
+        <ul class="service-features">
+          <li><span class="check">&#10003;</span> Sub-50ms redirects</li>
+          <li><span class="check">&#10003;</span> Real-time analytics</li>
+          <li><span class="check">&#10003;</span> Auto HTTPS/SSL</li>
+          <li><span class="check">&#10003;</span> REST API & white-label</li>
+        </ul>
+        <a href="https://eazy.direct" target="_blank" class="service-link">
+          Visit Eazy Direct <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- plain.direct -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Email Authentication</h3>
+        <div class="service-domain">plain.direct</div>
+        <p>DMARC, SPF & DKIM monitoring with automatic report analysis, instant alerts, and policy enforcement.</p>
+        <ul class="service-features">
+          <li><span class="check">&#10003;</span> DMARC/SPF/DKIM monitoring</li>
+          <li><span class="check">&#10003;</span> Automatic report parsing</li>
+          <li><span class="check">&#10003;</span> Instant threat alerts</li>
+          <li><span class="check">&#10003;</span> DNS record management</li>
+        </ul>
+        <a href="https://plain.direct" target="_blank" class="service-link">
+          Visit Plain Direct <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Secure Your Online Presence?</h2>
+    <p>Choose the service you need and get started in minutes.</p>
+    <div class="hero-cta">
+      <a href="https://dbab.tech/register" class="btn btn-primary">Get Started Free</a>
+      <a href="mailto:hello@dbab.company" class="btn btn-ghost">Contact Us</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">DBAB<span>.</span></div>
+        <div class="footer-copy">&copy; 2026 DBAB. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://dbab.tech" target="_blank">Marketplace</a>
+        <a href="https://eazy.direct" target="_blank">Redirects</a>
+        <a href="https://plain.direct" target="_blank">DMARC</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
